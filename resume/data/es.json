@@ -10,7 +10,7 @@
   "contacts": [
     { "id": "email", "label": "shnandezp@proton.me", "href": "mailto:shnandezp@proton.me" },
     { "id": "phone", "label": "(813) 709-0967", "href": "tel:+18137090967" },
-    { "id": "location", "label": "Tamarac, FL, EE. UU." },
+    { "id": "location", "label": "Barranquilla, Colombia" },
     { "id": "linkedin", "label": "linkedin.com/in/sj-hnandez", "href": "https://linkedin.com/in/sj-hnandez" },
     { "id": "github", "label": "github.com/sjhnandez", "href": "https://github.com/sjhnandez" }
   ],
