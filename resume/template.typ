@@ -1,4 +1,4 @@
-// Shared layout for Sebastian Hernandez's ATS-friendly resume (EN + ES).
+// Shared layout for the ATS-friendly resume of Sebastian Hernandez P. (EN + ES).
 // Design rules: single column flow, standard fonts, no graphics, linear text
 // order, uppercase section headings, right-aligned dates via h(1fr).
 
@@ -14,7 +14,7 @@
   paper: "us-letter",
   lang: "en",
   margin-y: 1.1cm,
-  name: "Sebastian Hernandez",
+  name: "Sebastian Hernandez P.",
   role: "Software Engineer",
   contacts: (),
   body,

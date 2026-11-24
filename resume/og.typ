@@ -14,7 +14,7 @@
 
 #place(top + left, dx: 52pt, dy: 92pt, block[
   #set par(leading: 10pt)
-  #text(font: "Libertinus Serif", size: 104pt, tracking: -1.5pt)[#d.name.split(" ").join(linebreak())]
+  #text(font: "Libertinus Serif", size: 104pt, tracking: -1.5pt)[#{ let p = d.name.split(" "); p.first(); linebreak(); p.slice(1).join(" ") }]
 ])
 
 #place(bottom + left, dx: 56pt, dy: -54pt, box(fill: accent, inset: (x: 8pt, y: 5pt))[

@@ -1,11 +1,11 @@
 {
   "meta": {
     "lang": "es",
-    "title": "Sebastian Hernandez — Ingeniero de software",
+    "title": "Sebastian Hernandez P. — Ingeniero de software",
     "description": "Ingeniero de software construyendo aplicaciones web y móviles de alto rendimiento y accesibles en React, TypeScript, React Native y Flutter — y una plataforma autoalojada de IA e infraestructura (gateway LLM, inferencia GPU, IaC).",
     "site": "https://profile.superseb.xyz"
   },
-  "name": "Sebastian Hernandez",
+  "name": "Sebastian Hernandez P.",
   "role": "Ingeniero de software",
   "contacts": [
     { "id": "email", "label": "shnandezp@proton.me", "href": "mailto:shnandezp@proton.me" },
