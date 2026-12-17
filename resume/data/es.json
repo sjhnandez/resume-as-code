@@ -29,14 +29,14 @@
   "sections": {
     "profile": {
       "title": "Perfil profesional",
-      "text": "Ingeniero de software con más de 3 años construyendo aplicaciones web y móviles de alto rendimiento y accesibles con TypeScript, React, React Native y Flutter. En Visa desarrollé paneles en tiempo real y flujos de autenticación para millones de usuarios; actualmente construyo y opero una plataforma autoalojada de IA e infraestructura (gateway LLM, inferencia GPU, IaC)."
+      "text": "Ingeniero de software con más de 3 años construyendo aplicaciones web y móviles de alto rendimiento y accesibles con TypeScript, React, React Native y Flutter. En Visa desarrollé un panel de monitoreo de pagos y contribuí a flujos de autenticación para millones de usuarios; actualmente construyo y opero una plataforma autoalojada de IA e infraestructura (gateway LLM, inferencia GPU, IaC)."
     },
     "skills": {
       "title": "Habilidades técnicas",
       "groups": [
         { "id": "infra-ai", "label": "Infraestructura e IA", "items": ["Docker", "Terraform", "Cloudflare Zero Trust", "Linux", "LiteLLM", "Ollama"] },
         { "id": "languages", "label": "Lenguajes de programación", "items": ["TypeScript", "JavaScript", "HTML", "CSS", "Dart", "Python", "Java", "SQL", "GraphQL"] },
-        { "id": "frontend", "label": "Frontend", "items": ["React", "Next.js", "Redux", "Tailwind CSS", "Radix UI", "React Hook Form", "Zod", "SWR", "Vite"] },
+        { "id": "frontend", "label": "Frontend", "items": ["React", "Next.js", "Tailwind CSS", "Radix UI", "React Hook Form", "Zod", "SWR", "Vite"] },
         { "id": "mobile", "label": "Móvil", "items": ["React Native", "Expo Router", "Reanimated", "NativeWind", "Flutter"] },
         { "id": "backend", "label": "Backend y APIs", "items": ["Node.js", "Spring Boot", "REST APIs", "Firebase", "Cloud Firestore", "PostgreSQL", "MySQL", "MongoDB"] },
         { "id": "testing", "label": "Pruebas y herramientas", "items": ["Jest", "ESLint", "Prettier", "Git", "Bash", "Splunk", "Prometheus", "Grafana"] },
@@ -54,7 +54,7 @@
           "bullets": [
             "Desarrollé aplicaciones React Native (autenticación, perfiles, búsqueda) en TypeScript con Expo Router y NativeWind.",
             "Construí un panel de administración en React + Vite; aseguré la calidad del código con ESLint, Prettier y Zod.",
-            "Corregí la API del backend para desbloquear la entrega del frontend."
+            "Contribuí al backend en Python (FastAPI, PostgreSQL): añadí geocodificación de direcciones y un endpoint de actividades cercanas, e hice que las migraciones de base de datos se pudieran volver a ejecutar sin errores."
           ]
         },
         {
@@ -64,10 +64,10 @@
           "org": "Visa Inc.",
           "meta": "Miami, Estados Unidos",
           "bullets": [
-            "Desarrollé un panel en React para monitorear en tiempo real la tasa de aprobación de pagos de más de 15 clientes emisores, con alertas de umbral configurables por correo electrónico y notificaciones en la aplicación.",
+            "Desarrollé un panel en React para monitorear casi en tiempo real (datos cada 5 minutos) la tasa de aprobación de pagos de más de 15 clientes emisores, con alertas de umbral configurables por correo electrónico y notificaciones en la aplicación.",
             "Construí una aplicación móvil de demostración en Flutter para mostrar un SDK de pagos entre pares en reuniones con actores clave en Chile, apoyando el desarrollo de negocio regional.",
             "Implementé soporte de accesibilidad WCAG en la aplicación Flutter Visa Go para los Juegos Olímpicos de París 2024; corregí deficiencias para una audiencia global de más de 30.000 usuarios y presenté los hallazgos a un experto interno en accesibilidad.",
-            "Contribuí al Visa Consumer Authentication Service (VCAS) en Java y Spring Boot; fortalecí la autenticación 3DS para más de 10 millones de tarjetahabientes y adapté las APIs de la plataforma a los requisitos de socios en América Latina.",
+            "Contribuí al Visa Consumer Authentication Service (VCAS), el servicio en Java y Spring Boot de autenticación 3DS para más de 10 millones de tarjetahabientes: actualicé campos del contrato de la API y probé los endpoints de extremo a extremo.",
             "Obtuve más de 10 Achievers Awards y reduje la deuda técnica en bases de código de más de 10 años."
           ]
         }
@@ -87,7 +87,7 @@
           "bullets": [
             "Gateway LLM multiproveedor (LiteLLM) con conmutación por error automática; una automatización en Python sondea en vivo un catálogo de modelos sincronizado para filtrar modelos caídos o restringidos, verificada con un banco de pruebas de proveedores simulados.",
             "Inferencia GPU autoalojada (Ollama, Open WebUI, RAG con búsqueda) optimizada para mantener modelos de clase 9B completamente en la GPU de una tarjeta de 8 GB mediante cuantización de la caché KV y dimensionamiento del contexto basado en mediciones.",
-            "Gateway ASR (reconocimiento automático de voz) bajo demanda (Python, Docker SDK): activa en ~3 s un contenedor de transcripción en GPU y libera ~1,4 GB de RAM cuando queda inactivo; procesa ~28 veces más rápido que en tiempo real."
+            "Gateway ASR (reconocimiento automático de voz) bajo demanda (Python, Docker SDK): activa en 3-4 s un contenedor de transcripción en GPU y libera ~1,4 GB de RAM cuando queda inactivo; procesa entre 17 y 30 veces más rápido que en tiempo real en trabajos recientes."
           ]
         },
         {
@@ -95,11 +95,11 @@
           "title": "Infraestructura de homelab como código",
           "resumeTitle": "IA e infraestructura autoalojadas",
           "inResume": true,
-          "summary": "Más de 25 servicios funcionando como código: stacks de Docker Compose, monitoreo, copias de seguridad y acceso remoto Zero Trust provisionado con Terraform.",
+          "summary": "Más de 20 servicios funcionando como código: stacks de Docker Compose, monitoreo, copias de seguridad y acceso remoto Zero Trust provisionado con Terraform.",
           "tags": ["Terraform", "Docker Compose", "Cloudflare Zero Trust", "Linux"],
           "links": [{"label": "homelab-terraform", "href": "https://github.com/sjhnandez/homelab-terraform"}],
           "bullets": [
-            "Operación de más de 25 servicios en contenedores, organizados en stacks de Docker Compose (bloqueo de anuncios por DNS, monitoreo, copias de seguridad, auto-reparación basada en etiquetas); acceso remoto Zero Trust definido como código con Terraform (proveedor Cloudflare v5)."
+            "Operación de más de 20 servicios en contenedores, organizados en stacks de Docker Compose (bloqueo de anuncios por DNS, monitoreo, copias de seguridad); acceso remoto Zero Trust definido como código con Terraform (proveedor Cloudflare v5)."
           ]
         },
         {

@@ -29,14 +29,14 @@
   "sections": {
     "profile": {
       "title": "Profile",
-      "text": "Software engineer with 3+ years building performant, accessible web and mobile apps in TypeScript, React, React Native, and Flutter. At Visa, shipped real-time dashboards and authentication flows serving millions of users; currently builds and operates a self-hosted AI and infrastructure platform (LLM gateway, GPU inference, IaC)."
+      "text": "Software engineer with 3+ years building performant, accessible web and mobile apps in TypeScript, React, React Native, and Flutter. At Visa, shipped a payment-monitoring dashboard and contributed to authentication flows serving millions of users; currently builds and operates a self-hosted AI and infrastructure platform (LLM gateway, GPU inference, IaC)."
     },
     "skills": {
       "title": "Technical Skills",
       "groups": [
         { "id": "infra-ai", "label": "Infrastructure & AI", "items": ["Docker", "Terraform", "Cloudflare Zero Trust", "Linux", "LiteLLM", "Ollama"] },
         { "id": "languages", "label": "Languages", "items": ["TypeScript", "JavaScript", "HTML", "CSS", "Dart", "Python", "Java", "SQL", "GraphQL"] },
-        { "id": "frontend", "label": "Frontend", "items": ["React", "Next.js", "Redux", "Tailwind CSS", "Radix UI", "React Hook Form", "Zod", "SWR", "Vite"] },
+        { "id": "frontend", "label": "Frontend", "items": ["React", "Next.js", "Tailwind CSS", "Radix UI", "React Hook Form", "Zod", "SWR", "Vite"] },
         { "id": "mobile", "label": "Mobile", "items": ["React Native", "Expo Router", "Reanimated", "NativeWind", "Flutter"] },
         { "id": "backend", "label": "Backend & APIs", "items": ["Node.js", "Spring Boot", "REST APIs", "Firebase", "Cloud Firestore", "PostgreSQL", "MySQL", "MongoDB"] },
         { "id": "testing", "label": "Testing & Tooling", "items": ["Jest", "ESLint", "Prettier", "Git", "Bash", "Splunk", "Prometheus", "Grafana"] },
@@ -54,7 +54,7 @@
           "bullets": [
             "Built React Native apps (authentication, profiles, search) in TypeScript with Expo Router and NativeWind.",
             "Developed a React + Vite admin panel; enforced code quality with ESLint, Prettier, and Zod.",
-            "Patched the backend API to unblock frontend delivery."
+            "Contributed to the Python backend (FastAPI, PostgreSQL): added address geocoding and a nearby-activities endpoint, and made database migrations safe to re-run."
           ]
         },
         {
@@ -64,10 +64,10 @@
           "org": "Visa Inc.",
           "meta": "Miami, United States",
           "bullets": [
-            "Developed a React dashboard for real-time payment approval-rate monitoring across 15+ issuer clients, with configurable threshold alerts via email and in-app notifications.",
+            "Developed a React dashboard for near-real-time payment approval-rate monitoring (5-minute refresh) across 15+ issuer clients, with configurable threshold alerts via email and in-app notifications.",
             "Built a Flutter mobile demo app showcasing a peer-to-peer payments SDK for key stakeholder meetings in Chile, supporting regional business development.",
             "Implemented WCAG accessibility support in the Visa Go Flutter app for the 2024 Paris Olympics, remediating gaps across a 30K+ user global audience and presenting findings to an internal accessibility expert.",
-            "Contributed to Visa Consumer Authentication Service (VCAS) in Java and Spring Boot, strengthening 3DS authentication for 10M+ cardholders; adapted platform APIs to Latin America partner requirements.",
+            "Contributed to Visa Consumer Authentication Service (VCAS), the Java and Spring Boot service behind 3DS authentication for 10M+ cardholders: updated API contract fields and tested the endpoints end to end.",
             "Earned 10+ Achievers Awards and reduced technical debt on legacy codebases 10+ years old."
           ]
         }
@@ -87,7 +87,7 @@
           "bullets": [
             "Multi-provider LLM gateway (LiteLLM) with automatic failover; Python automation live-probes a synced model catalog to filter dead or gated models, verified by a mock-provider harness.",
             "Self-hosted GPU inference (Ollama, Open WebUI, search-grounded RAG) tuned to keep 9B-class models fully GPU-resident on an 8GB card via KV-cache quantization and measured context sizing.",
-            "On-demand ASR gateway (Python, Docker SDK): wakes a GPU transcription worker on request (~3s) and reclaims ~1.4GB RAM when idle; ~28x realtime."
+            "On-demand ASR gateway (Python, Docker SDK): wakes a GPU transcription worker on request (3-4s) and reclaims ~1.4GB RAM when idle; 17-30x realtime on recent jobs."
           ]
         },
         {
@@ -95,11 +95,11 @@
           "title": "Homelab Infrastructure as Code",
           "resumeTitle": "Self-hosted AI & Infrastructure",
           "inResume": true,
-          "summary": "25+ services kept running as code: Docker Compose stacks, monitoring, backups, and Zero Trust remote access provisioned with Terraform.",
+          "summary": "20+ services kept running as code: Docker Compose stacks, monitoring, backups, and Zero Trust remote access provisioned with Terraform.",
           "tags": ["Terraform", "Docker Compose", "Cloudflare Zero Trust", "Linux"],
           "links": [{"label": "homelab-terraform", "href": "https://github.com/sjhnandez/homelab-terraform"}],
           "bullets": [
-            "25+ containerized services across Docker Compose stacks (DNS ad-blocking, monitoring, backups, label-scoped auto-healing); Zero Trust remote access as code via Terraform (Cloudflare provider v5)."
+            "20+ containerized services across Docker Compose stacks (DNS ad-blocking, monitoring, backups); Zero Trust remote access as code via Terraform (Cloudflare provider v5)."
           ]
         },
         {
