@@ -1,6 +1,7 @@
 import { content } from '../content'
 import { ui } from '../content/ui'
 import { useLang } from '../lib/lang'
+import type { PageId } from '../lib/route'
 import { CvButtons } from './CvButtons'
 import { ArrowLeftIcon } from './Icons'
 
@@ -8,15 +9,17 @@ const PORTAL_URL = 'https://portal.superseb.xyz'
 
 const anchorIds = ['lab', 'about', 'experience', 'projects', 'skills', 'education'] as const
 
-export function Nav() {
+export function Nav({ page }: { page: PageId }) {
   const { lang, setLang } = useLang()
   const t = ui[lang]
   const name = content[lang].name
+  // The sections are on the profile, so from another page the links lead there.
+  const home = page === 'home' ? '' : '/'
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div className="mx-auto flex h-14 max-w-[75rem] items-center justify-between gap-3 px-5 sm:px-8">
-        <a href="#top" className="font-display text-xl whitespace-nowrap">
+        <a href={`${home}#top`} className="font-display text-xl whitespace-nowrap">
           {name}
         </a>
 
@@ -24,7 +27,7 @@ export function Nav() {
           {anchorIds.map((id) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`${home}#${id}`}
               className="rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
             >
               {t.nav[id]}

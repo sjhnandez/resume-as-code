@@ -103,6 +103,21 @@
           ]
         },
         {
+          "id": "lupa",
+          "title": "Lupa",
+          "inResume": false,
+          "summary": "Un explorador de gastos con datos bancarios sintéticos. Pregunta en español o en inglés: una IA convierte la pregunta en una consulta con tipos, y código corriente la revisa y la ejecuta.",
+          "tags": ["Next.js", "TypeScript", "Postgres", "Claude API", "Playwright"],
+          "links": [
+            { "label": "Caso de estudio", "href": "https://profile.superseb.xyz/lupa" },
+            { "label": "lupa", "href": "https://github.com/sjhnandez/lupa" }
+          ],
+          "bullets": [
+            "El modelo nunca escribe SQL: su respuesta es un objeto con tipos que el código valida, compila y ejecuta con un rol de base de datos de solo lectura.",
+            "Los modelos se califican con 144 casos de respuesta conocida, y la regla que elige uno se escribió antes de tener resultados."
+          ]
+        },
+        {
           "id": "resume-as-code",
           "title": "Currículum como código",
           "inResume": false,

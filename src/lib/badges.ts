@@ -19,6 +19,7 @@ const COVERAGE_FILES: Record<string, { file: string; alt: string }[]> = {
     { file: 'coverage-dashboard.json', alt: 'Dashboard coverage' },
   ],
   'homelab-terraform': [],
+  lupa: [],
   'resume-as-code': [{ file: 'coverage.json', alt: 'Test coverage' }],
 }
 

@@ -3,7 +3,7 @@
 [![CI](https://github.com/sjhnandez/resume-as-code/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjhnandez/resume-as-code/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/sjhnandez/resume-as-code/badges/coverage.json)](https://github.com/sjhnandez/resume-as-code/actions/workflows/ci.yml)
 
-Single-page profile site + resume pipeline for Sebastian Hernandez P.
+Profile site (one page, plus a case study at `/lupa`) + resume pipeline for Sebastian Hernandez P.
 
 **One canonical content source** — `resume/data/{en,es}.json` — generates both the
 Typst CV PDFs and the React page, so the web page and the Download-CV buttons can
@@ -52,7 +52,11 @@ Edit `resume/data/en.json` / `es.json` — everything else is generated. The sch
 - `sections.projects.entries[]` — one entry per website card. Entries with
   `"inResume": true` are merged into the single CV entry titled by `resumeTitle`;
   `summary`/`tags`/`links` are site-only extras. `"inResume": false` entries
-  (`Resume as Code`) appear only on the site.
+  (`Lupa`, `Resume as Code`) appear only on the site.
+
+The case study at `/lupa` is site-only too: its text, in both languages, is in
+`src/content/lupa.ts`, and its pictures are in `src/assets/`. `src/lib/route.ts`
+picks the page by its path, since nginx answers `/lupa` with `index.html`.
 
 EN stays US Letter, ES stays A4. PDF layout lives in `resume/template.typ`;
 JSON → Typst mapping in `resume/render.typ`.
