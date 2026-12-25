@@ -13,6 +13,7 @@ const expectedCounts: Record<string, number> = {
   'subgen-gateway': 2,
   'routing-lab': 3,
   'homelab-terraform': 1,
+  lupa: 1,
   'resume-as-code': 2,
 }
 

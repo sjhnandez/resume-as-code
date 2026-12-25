@@ -103,6 +103,21 @@
           ]
         },
         {
+          "id": "lupa",
+          "title": "Lupa",
+          "inResume": false,
+          "summary": "A spending explorer over synthetic bank data. Ask in English or Spanish: an AI turns the question into a typed query, and ordinary code checks it and runs it.",
+          "tags": ["Next.js", "TypeScript", "Postgres", "DeepSeek API", "Playwright"],
+          "links": [
+            { "label": "Case study", "href": "https://profile.superseb.xyz/lupa" },
+            { "label": "lupa", "href": "https://github.com/sjhnandez/lupa" }
+          ],
+          "bullets": [
+            "The model never writes SQL: its answer is a typed object that code validates, compiles and runs as a read-only database role.",
+            "Models are graded on 144 cases with known answers, and the rule that picks one was written before any result."
+          ]
+        },
+        {
           "id": "resume-as-code",
           "title": "Resume as Code",
           "inResume": false,
