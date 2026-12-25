@@ -107,7 +107,7 @@
           "title": "Lupa",
           "inResume": false,
           "summary": "Un explorador de gastos con datos bancarios sintéticos. Pregunta en español o en inglés: una IA convierte la pregunta en una consulta con tipos, y código corriente la revisa y la ejecuta.",
-          "tags": ["Next.js", "TypeScript", "Postgres", "Claude API", "Playwright"],
+          "tags": ["Next.js", "TypeScript", "Postgres", "DeepSeek API", "Playwright"],
           "links": [
             { "label": "Caso de estudio", "href": "https://profile.superseb.xyz/lupa" },
             { "label": "lupa", "href": "https://github.com/sjhnandez/lupa" }

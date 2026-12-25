@@ -107,7 +107,7 @@
           "title": "Lupa",
           "inResume": false,
           "summary": "A spending explorer over synthetic bank data. Ask in English or Spanish: an AI turns the question into a typed query, and ordinary code checks it and runs it.",
-          "tags": ["Next.js", "TypeScript", "Postgres", "Claude API", "Playwright"],
+          "tags": ["Next.js", "TypeScript", "Postgres", "DeepSeek API", "Playwright"],
           "links": [
             { "label": "Case study", "href": "https://profile.superseb.xyz/lupa" },
             { "label": "lupa", "href": "https://github.com/sjhnandez/lupa" }
