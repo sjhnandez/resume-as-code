@@ -11,21 +11,22 @@ const anchorIds = ['lab', 'about', 'experience', 'projects', 'skills', 'educatio
 export function Nav() {
   const { lang, setLang } = useLang()
   const t = ui[lang]
-  const name = content[lang].name
+  const [firstName, ...rest] = content[lang].name.split(' ')
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+    <header className="sticky top-0 z-40 bg-pool">
       <div className="mx-auto flex h-14 max-w-[75rem] items-center justify-between gap-3 px-5 sm:px-8">
-        <a href="#top" className="font-display text-xl whitespace-nowrap">
-          {name}
+        <a href="#top" className="font-display font-bold whitespace-nowrap">
+          {firstName}
+          <span className="max-sm:sr-only"> {rest.join(' ')}</span>
         </a>
 
-        <nav aria-label={t.navLabel} className="hidden items-center md:flex">
+        <nav aria-label={t.navLabel} className="hidden items-center lg:flex">
           {anchorIds.map((id) => (
             <a
               key={id}
               href={`#${id}`}
-              className="rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
+              className="px-3 py-1.5 text-sm underline-offset-4 hover:underline"
             >
               {t.nav[id]}
             </a>
@@ -37,15 +38,15 @@ export function Nav() {
             href={PORTAL_URL}
             aria-label={t.portal}
             title={t.portal}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs whitespace-nowrap text-muted transition-colors hover:border-ink hover:text-ink"
+            className="inline-flex h-8 items-center gap-1.5 px-2 text-sm whitespace-nowrap underline-offset-4 hover:underline"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">{t.portal}</span>
+            <span className="hidden xl:inline">{t.portal}</span>
           </a>
           <div
             role="group"
             aria-label={t.lang.label}
-            className="flex items-center rounded-md border border-line p-0.5"
+            className="flex items-center rounded-full border border-ink/40 p-0.5"
           >
             {(['en', 'es'] as const).map((code) => (
               <button
@@ -55,8 +56,8 @@ export function Nav() {
                 aria-pressed={lang === code}
                 className={
                   lang === code
-                    ? 'rounded bg-ink px-2 py-1 text-xs text-bg'
-                    : 'rounded px-2 py-1 text-xs text-muted transition-colors hover:text-ink'
+                    ? 'rounded-full bg-ink px-2.5 py-1 text-xs text-paper'
+                    : 'rounded-full px-2.5 py-1 text-xs hover:underline'
                 }
               >
                 {t.lang[code]}

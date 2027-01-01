@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 /*
- * Editorial desk. Warm paper, white cards, hairlines instead of shadows, one
- * type weight (hierarchy comes from size and the serif/sans split), and a
- * single highlighter accent kept for the primary action and the role marker.
- * Radii stay on 6 / 12 / 16.
+ * A wire sculpture standing in the sun. Pool is the ground it stands on, steel
+ * is its paint (and every action and link), shade is the shadow it casts (and
+ * every rule), signal marks the one rerouted request and nothing else.
+ * Besley, a Clarendon, sets names and titles: its strokes end in round balls.
+ *
+ * `static` keeps every variable in the output; src/track reads them for WebGL.
  */
-@theme {
-  --color-bg: #f4f2f0;
-  --color-surface: #ffffff;
-  --color-panel: #1a1919;
-  --color-line: #d9d5cf;
-  --color-ink: #0c0a08;
-  --color-muted: #45423f;
-  --color-dim: #6d6c6b;
-  --color-accent: #e4f222;
+@theme static {
+  --color-pool: #a9d2e2;
+  --color-shade: #70aac5;
+  --color-steel: #a5113c;
+  --color-signal: #ffb31a;
+  --color-ink: #16163a;
+  --color-muted: #47486b;
+  --color-paper: #ffffff;
 
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: "Besley Variable", ui-serif, Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -32,41 +33,34 @@
   }
 
   body {
-    background-color: var(--color-bg);
+    background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-accent);
+    background: var(--color-signal);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
-    border-radius: 2px;
   }
 }
 
-/* A highlighter stroke behind text; clones cleanly across wrapped lines. */
-@utility marker {
-  background-color: var(--color-accent);
-  color: var(--color-ink);
-  padding-inline: 0.25em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
+/* The track seen from above: two rails down the left edge of a list. */
+@utility rail {
+  position: relative;
 
-/* Small tracked label for section indexes, dates and column heads. */
-@utility label {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-dim);
-  font-variant-numeric: tabular-nums;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.75rem 0;
+    left: 7px;
+    width: 10px;
+    border-inline: 2px solid var(--color-steel);
+  }
 }

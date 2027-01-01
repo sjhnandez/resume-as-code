@@ -10,20 +10,20 @@ export function Footer() {
   const t = ui[lang]
 
   return (
-    <footer className="mt-10 bg-panel text-bg sm:mt-14">
+    <footer className="mt-10 bg-pool">
       <div className="mx-auto max-w-[75rem] px-5 py-12 sm:px-8 sm:py-16">
-        <p className="font-display text-5xl leading-none tracking-[-0.01em] sm:text-7xl">{d.name}</p>
-        <p className="mt-4 text-sm opacity-70">{d.role}</p>
-        <div className="mt-10">
+        <p className="font-display text-4xl leading-none font-extrabold tracking-[-0.02em] sm:text-5xl">{d.name}</p>
+        <p className="mt-3">{d.role}</p>
+        <div className="mt-8">
           <ContactChips />
         </div>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-bg/20 pt-5 text-xs">
-          <p className="opacity-70">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 text-sm">
+          <p>
             © {new Date().getFullYear()} {d.name}
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 underline decoration-bg/30 underline-offset-4 transition-colors hover:decoration-bg"
+            className="inline-flex items-center gap-1.5 underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
           >
             <ArrowUpIcon className="h-3.5 w-3.5" />
             {t.footer.backToTop}

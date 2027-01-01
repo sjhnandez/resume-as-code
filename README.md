@@ -57,6 +57,19 @@ Edit `resume/data/en.json` / `es.json` — everything else is generated. The sch
 EN stays US Letter, ES stays A4. PDF layout lives in `resume/template.typ`;
 JSON → Typst mapping in `resume/render.typ`.
 
+## The 3D track
+
+The track beside the hero is a simplified model of how the LiteLLM router treats a
+stalled provider: reroute, cool down, readmit (routing-lab scenarios S2 and S5).
+Scrolling is its clock. It is plain WebGL 2 with no 3D library, about 4 KB gzipped.
+
+- `src/track/track.ts` — the choreography, as pure functions of the clock. Its rules
+  (no request is lost, balls never touch, a shut lane gets no traffic) are unit tested.
+- `src/track/mesh.ts`, `src/track/scene.ts` — geometry, shaders and drawing
+- `src/components/Stage.tsx` — maps scroll to clock and camera, picks the caption
+- `resume/og-track.png` — a still of it for the link-preview card. Re-export it if the
+  track or the colors change.
+
 ## Deployment
 
 - `apps/docker-compose.yaml` → `apps-profile` (nginx:alpine, `3002:80`) serves
@@ -68,5 +81,5 @@ JSON → Typst mapping in `resume/render.typ`.
 ## Fonts
 
 `resume/fonts/` bundles Carlito (OFL, metrically compatible with Calibri) so the
-PDF build is deterministic on Linux. The site uses Instrument Serif / Instrument
-Sans via @fontsource packages.
+PDF build is deterministic on Linux, and one static weight of Besley (OFL) for the
+link-preview card. The site uses Besley / Instrument Sans via @fontsource packages.

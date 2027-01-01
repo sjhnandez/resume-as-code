@@ -4,9 +4,9 @@ import { useLang } from '../lib/lang'
 import { DownloadIcon } from './Icons'
 
 const solid =
-  'inline-flex items-center gap-2 rounded-md bg-accent text-ink transition-colors hover:bg-ink hover:text-accent'
+  'inline-flex items-center gap-2 rounded-full bg-steel text-paper transition-colors hover:bg-ink'
 const ghost =
-  'inline-flex h-11 items-center gap-2 rounded-md border border-ink px-5 text-sm transition-colors hover:bg-ink hover:text-bg'
+  'inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink px-6 transition-colors hover:bg-ink hover:text-paper'
 
 interface CvButtonsProps {
   /** Compact single button for the sticky nav; full pair for the hero. */
@@ -24,7 +24,7 @@ export function CvButtons({ compact = false }: CvButtonsProps) {
         href={cvUrl(lang)}
         download={cvFilename(lang)}
         aria-label={`${t.download} (${lang.toUpperCase()})`}
-        className={`${solid} h-8 px-3 text-xs`}
+        className={`${solid} h-8 px-3.5 text-sm`}
       >
         <DownloadIcon className="h-3.5 w-3.5" />
         CV
@@ -34,7 +34,7 @@ export function CvButtons({ compact = false }: CvButtonsProps) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a href={cvUrl(lang)} download={cvFilename(lang)} className={`${solid} h-11 px-5 text-sm`}>
+      <a href={cvUrl(lang)} download={cvFilename(lang)} className={`${solid} h-12 px-6`}>
         <DownloadIcon className="h-4 w-4" />
         {t.download} ({lang.toUpperCase()})
       </a>

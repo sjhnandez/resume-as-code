@@ -1,9 +1,7 @@
-import { MotionConfig } from 'motion/react'
 import { ui } from './content/ui'
 import { LanguageProvider, useLang } from './lib/lang'
 import { Nav } from './components/Nav'
-import { Hero } from './components/Hero'
-import { Featured } from './components/Featured'
+import { Stage } from './components/Stage'
 import { About } from './components/About'
 import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
@@ -15,18 +13,17 @@ import { Seo } from './components/Seo'
 function Page() {
   const { lang } = useLang()
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Seo />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
       >
         {ui[lang].skip}
       </a>
       <Nav />
       <main id="main">
-        <Hero />
-        <Featured />
+        <Stage />
         <About />
         <Experience />
         <Projects />
@@ -34,7 +31,7 @@ function Page() {
         <Education />
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   )
 }
 
