@@ -14,6 +14,11 @@
   --color-muted: #47486b;
   --color-paper: #ffffff;
 
+  /* With large text on a small screen, titles stop growing when a long word fills the line. */
+  --text-2xl: min(1.5rem, 10vw);
+  --text-3xl: min(1.875rem, 12.5vw);
+  --text-4xl: min(2.25rem, 11.25vw);
+
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Besley Variable", ui-serif, Georgia, "Times New Roman", serif;
 }
@@ -36,6 +41,18 @@
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
+}
+
+/*
+ * The top bar is one line, 19.3em wide on phones. Large text would push its end off the
+ * screen, so there the letters and the space around them only grow as far as they fit.
+ */
+.bar {
+  --fit: min(1rem, 5vw);
+  --spacing: calc(var(--fit) / 4);
+  --text-sm: calc(var(--fit) * 0.875);
+  --text-xs: calc(var(--fit) * 0.75);
+  font-size: var(--fit);
 }
 
 /* ---- The header: one page drawn three ways. components/Stage.tsx moves the sheets. ---- */
@@ -152,6 +169,7 @@
   :is(p, a, span)::before,
   :is(p, a, span)::after {
     color: var(--color-pool);
+    white-space: nowrap;
   }
   p::before { content: "<p>"; }
   p::after { content: "</p>"; }

@@ -10,7 +10,7 @@ export function ContactChips() {
   const d = content[lang]
 
   return (
-    <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 wrap-anywhere">
       {d.contacts.map((c) => {
         const Icon = iconFor(c.id)
         const body = (

@@ -14,7 +14,7 @@ export function Section({ id, title, children }: SectionProps) {
         <h2 className="font-display text-3xl leading-[1.1] font-bold text-balance md:sticky md:top-24 md:col-span-3 md:self-start">
           {title}
         </h2>
-        <div className="md:col-span-9">{children}</div>
+        <div className="max-md:wrap-anywhere md:col-span-9">{children}</div>
       </div>
     </section>
   )

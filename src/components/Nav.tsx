@@ -14,8 +14,8 @@ export function Nav() {
   const [firstName, ...rest] = content[lang].name.split(' ')
 
   return (
-    <header className="sticky top-0 z-40 bg-pool">
-      <div className="mx-auto flex h-14 max-w-[75rem] items-center justify-between gap-3 px-5 sm:px-8">
+    <header className="sticky top-0 z-40 h-14 bg-pool">
+      <div className="bar mx-auto flex h-full max-w-[75rem] items-center justify-between gap-3 px-5 sm:px-8">
         <a href="#top" className="font-display font-bold whitespace-nowrap">
           {firstName}
           <span className="max-sm:sr-only"> {rest.join(' ')}</span>
