@@ -37,7 +37,7 @@ export interface ProjectEntry extends Entry {
   links?: LinkItem[]
 }
 
-/** Site-only showcase band under the hero. The CV renderer ignores it. */
+/** Site-only. Opens the Projects section; leave it out and nothing takes its place. */
 export interface Featured {
   eyebrow: string
   title: string
@@ -57,7 +57,7 @@ export interface ResumeData {
   name: string
   role: string
   contacts: Contact[]
-  featured: Featured
+  featured?: Featured
   sections: {
     profile: { title: string; text: string }
     skills: { title: string; groups: SkillGroup[] }

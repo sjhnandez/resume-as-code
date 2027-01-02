@@ -1,16 +1,19 @@
 import { content } from '../content'
 import { badgesForRepo } from '../lib/badges'
 import { useLang } from '../lib/lang'
+import { Featured } from './Featured'
 import { ExternalLinkIcon } from './Icons'
 import { Section } from './Section'
 
 export function Projects() {
   const { lang } = useLang()
-  const s = content[lang].sections.projects
+  const { featured, sections } = content[lang]
+  const s = sections.projects
 
   return (
     <Section id="projects" title={s.title}>
       <div className="divide-y divide-shade/60">
+        {featured ? <Featured {...featured} /> : null}
         {s.entries.map((p) => (
           <article
             key={p.id}

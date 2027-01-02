@@ -1,52 +1,45 @@
-import { content } from '../content'
-import { useLang } from '../lib/lang'
+import type { Featured as FeaturedContent } from '../content/types'
 import { ExternalLinkIcon, GitHubIcon } from './Icons'
 
-/** The one project that can be tried right now, told beside the track it explains. */
-export function Featured() {
-  const { lang } = useLang()
-  const f = content[lang].featured
-
+/** The project to try right now, as the first entry of the Projects list. */
+export function Featured({ eyebrow, title, summary, points, cta, source }: FeaturedContent) {
   return (
-    <section
-      id="lab"
-      className="relative z-10 mx-auto max-w-[75rem] scroll-mt-14 px-5 pt-12 pb-16 sm:px-8 lg:min-h-[110svh] lg:pt-24 lg:pb-20"
-    >
-      <div className="lg:max-w-[29rem]">
-        <p className="text-sm">{f.eyebrow}</p>
-        <h2 className="mt-2 font-display text-5xl leading-none font-extrabold tracking-[-0.02em] sm:text-6xl">
-          {f.title}
-        </h2>
-        <p className="mt-6 text-lg leading-relaxed text-pretty">{f.summary}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
-            href={f.cta.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-steel px-6 text-paper transition-colors hover:bg-ink"
-          >
-            {f.cta.label}
-            <ExternalLinkIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={f.source.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
-          >
-            <GitHubIcon className="h-4 w-4" />
-            {f.source.label}
-          </a>
-        </div>
-        <dl className="mt-12 space-y-5">
-          {f.points.map((point) => (
+    <article className="grid gap-x-6 gap-y-5 py-10 first:pt-0 last:pb-0 lg:grid-cols-9 lg:grid-rows-[auto_1fr]">
+      <div className="lg:col-span-4">
+        <h3 className="font-display text-2xl leading-tight font-bold text-balance">{title}</h3>
+        <p className="mt-2 text-sm text-muted">{eyebrow}</p>
+      </div>
+      <div className="lg:col-span-5 lg:row-span-2">
+        <p className="text-lg leading-relaxed text-pretty">{summary}</p>
+        <dl className="mt-5 space-y-3">
+          {points.map((point) => (
             <div key={point.title}>
               <dt className="font-semibold">{point.title}</dt>
-              <dd className="mt-0.5 leading-relaxed">{point.text}</dd>
+              <dd className="text-[0.95rem] leading-relaxed text-muted">{point.text}</dd>
             </div>
           ))}
         </dl>
       </div>
-    </section>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 self-start lg:col-span-4">
+        <a
+          href={cta.href}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-steel px-5 text-paper transition-colors hover:bg-ink"
+        >
+          {cta.label}
+          <ExternalLinkIcon className="h-4 w-4" />
+        </a>
+        <a
+          href={source.href}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 text-steel underline decoration-steel/30 underline-offset-4 transition-colors hover:decoration-steel"
+        >
+          <GitHubIcon className="h-4 w-4" />
+          {source.label}
+        </a>
+      </div>
+    </article>
   )
 }

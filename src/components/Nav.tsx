@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from './Icons'
 
 const PORTAL_URL = 'https://portal.superseb.xyz'
 
-const anchorIds = ['lab', 'about', 'experience', 'projects', 'skills', 'education'] as const
+const anchorIds = ['about', 'experience', 'projects', 'skills', 'education'] as const
 
 export function Nav() {
   const { lang, setLang } = useLang()

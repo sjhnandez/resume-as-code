@@ -12,8 +12,8 @@ The CV PDFs are compiled from JSON: `data/en.json` (US Letter) and `data/es.json
 - `template.typ` — layout: ATS-friendly single column, uppercase section
   headings, right-aligned dates, no graphics.
 - `resume_en.typ` / `resume_es.typ` — thin wrappers (paper size + margins).
-- `og.typ` — 1200×630 Open Graph card for link previews (built at deploy time).
-  `og-track.png` behind it is a still of the site's 3D track.
+- `og.typ` — 1200×630 Open Graph card for link previews (built at deploy time): the
+  site's header taken apart, drawn from the same JSON.
 - `fonts/` — Carlito (OFL, ≈ Calibri metrics) so Linux builds match the
   original Windows rendering. ATS-clean. Besley (OFL) is only for `og.typ`.
 

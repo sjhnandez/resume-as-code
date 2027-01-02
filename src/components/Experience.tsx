@@ -8,13 +8,9 @@ export function Experience() {
 
   return (
     <Section id="experience" title={s.title}>
-      <ol className="rail space-y-14 pl-10 sm:pl-14">
+      <ol className="divide-y divide-shade/60">
         {s.entries.map((e) => (
-          <li key={e.id} className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute top-1 -left-10 size-6 rounded-full border-2 border-ink bg-paper sm:-left-14"
-            />
+          <li key={e.id} className="py-10 first:pt-0 last:pb-0">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h3 className="font-display text-2xl leading-tight font-bold">{e.title}</h3>
               {e.dates ? <p className="text-sm text-muted tabular-nums">{e.dates}</p> : null}

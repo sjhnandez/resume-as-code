@@ -2,7 +2,6 @@ import { ui } from './content/ui'
 import { LanguageProvider, useLang } from './lib/lang'
 import { Nav } from './components/Nav'
 import { Stage } from './components/Stage'
-import { About } from './components/About'
 import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
@@ -24,7 +23,6 @@ function Page() {
       <Nav />
       <main id="main">
         <Stage />
-        <About />
         <Experience />
         <Projects />
         <Skills />

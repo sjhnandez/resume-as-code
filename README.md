@@ -45,7 +45,8 @@ Skip the auto-deploy on a heavy/unsafe commit with `SKIP_DEPLOY=1 git commit ...
 Edit `resume/data/en.json` / `es.json` — everything else is generated. The schema:
 
 - `meta` (title/description for SEO — feeds `index.html` too), `name`, `role`, `contacts`
-- `featured` — the site-only showcase band under the hero (not in the CV)
+- `featured` — optional: the project to try live, shown first under Projects (not in the
+  CV). Put another project there, or delete the block from both files to show none.
 - `sections.profile.text` — the About paragraph
 - `sections.skills.groups[]` — label + chips
 - `sections.experience.entries[]` / `education.entries[]` — title/dates/org/meta/bullets
@@ -57,18 +58,23 @@ Edit `resume/data/en.json` / `es.json` — everything else is generated. The sch
 EN stays US Letter, ES stays A4. PDF layout lives in `resume/template.typ`;
 JSON → Typst mapping in `resume/render.typ`.
 
-## The 3D track
+## The header
 
-The track beside the hero is a simplified model of how the LiteLLM router treats a
-stalled provider: reroute, cool down, readmit (routing-lab scenarios S2 and S5).
-Scrolling is its clock. It is plain WebGL 2 with no 3D library, about 4 KB gzipped.
+The page takes itself apart. The header is three stacked sheets: the finished page, its
+outline and its code. Scrolling tips the stack back and separates the sheets. It is the
+site's own markup moved by CSS, with no 3D library and no images.
 
-- `src/track/track.ts` — the choreography, as pure functions of the clock. Its rules
-  (no request is lost, balls never touch, a shut lane gets no traffic) are unit tested.
-- `src/track/mesh.ts`, `src/track/scene.ts` — geometry, shaders and drawing
-- `src/components/Stage.tsx` — maps scroll to clock and camera, picks the caption
-- `resume/og-track.png` — a still of it for the link-preview card. Re-export it if the
-  track or the colors change.
+- `src/components/Hero.tsx` — the markup, rendered once per sheet. Only the page is real;
+  the other two are hidden from screen readers and the keyboard.
+- `src/index.css` — the outline and code skins
+- `src/lib/sheets.ts` — where each sheet goes, as a pure function. Its rules (closed is
+  exactly the flat page, open never leaves the space it is given) are unit tested.
+- `src/components/Stage.tsx` — turns scroll position and window size into that space.
+  With reduced motion there is one flat header and nothing moves.
+
+The sheets use flat 2D matrices on purpose. For CSS 3D transforms browsers squash a
+picture of each sheet, and its small letters and thin lines flicker while it moves.
+For 2D ones they draw the letters again in every frame.
 
 ## Deployment
 

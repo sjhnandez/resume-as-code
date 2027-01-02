@@ -1,161 +1,122 @@
-import {
-  animate,
-  cancelFrame,
-  frame,
-  transform,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
-import { ui } from '../content/ui'
-import { useLang } from '../lib/lang'
-import { createScene, type Palette } from '../track/scene'
-import { phaseAt, type Phase } from '../track/track'
-import { Featured } from './Featured'
+import { animate, cancelFrame, frame, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import { useLayoutEffect, useRef, type FocusEvent } from 'react'
+import { pose } from '../lib/sheets'
+import { About } from './About'
 import { Hero } from './Hero'
 
 const wideScreen = window.matchMedia('(min-width: 64rem)')
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
+const easeOut = (x: number) => Math.sin((x * Math.PI) / 2)
 
-// Scroll progress → clock and camera. The clock runs slower around the middle,
-// where the stalled ball changes lanes.
-const clockAt = transform([0, 0.46, 0.7, 1], [0.35, 1.06, 1.3, 1.95])
-const yawAt = transform([0, 1], [0.42, -0.25])
-const pitchAt = transform([0, 1], [0.76, 0.62])
-const TOP_DOWN = Math.PI / 2
-const phases: Phase[] = ['healthy', 'stalled', 'cooldown', 'recovered']
-/** Reduced motion gets one still: the ball in mid-air, which tells the story alone. */
-const STILL = 0.58
-
-function readPalette(): Palette {
-  const css = getComputedStyle(document.documentElement)
-  const color = (name: string) => css.getPropertyValue(`--color-${name}`)
-  return {
-    ground: color('pool'),
-    shadow: color('shade'),
-    steel: color('steel'),
-    arm: color('ink'),
-    ball: color('paper'),
-    rerouted: color('signal'),
-  }
-}
+/** How far open the header is when the page loads, before it closes. */
+const INTRO = 0.7
 
 /**
- * Hero and routing-lab share one 3D track. On wide screens it stays pinned
- * beside both while they scroll; on small ones it sits between them.
+ * The header is its own 3D model. Scrolling tips it back and takes it apart into
+ * three sheets: the page, its outline and its code. On wide screens they end up
+ * beside the profile text, on small ones above it.
  */
 export function Stage() {
-  const { lang } = useLang()
-  const t = ui[lang].track
   const stage = useRef<HTMLDivElement>(null)
-  const canvas = useRef<HTMLCanvasElement>(null)
+  const header = useRef<HTMLDivElement>(null)
   const still = useReducedMotion() ?? false
-  const [phase, setPhase] = useState<Phase>('healthy')
-  const [unsupported, setUnsupported] = useState(false)
-  // Pinned, the story spans the whole stage. In flow it has to finish while the
-  // track is on screen, so there it follows the canvas instead.
-  const pinned = useScroll({ target: stage, offset: ['start start', 'end end'] }).scrollYProgress
-  const passing = useScroll({ target: canvas, offset: ['start 650px', 'start -100px'] }).scrollYProgress
-  const scrolled = useTransform([pinned, passing], ([a, b]: number[]) => (wideScreen.matches ? a : b))
-  const progress = useSpring(scrolled, { stiffness: 140, damping: 30, restDelta: 0.0002 })
+  const { scrollY } = useScroll()
+  const scroll = useSpring(scrollY, { stiffness: 160, damping: 32, restDelta: 0.3 })
+  // Quicker, so that the sheets are out of the way before the text gets there.
+  const ahead = useSpring(scrollY, { stiffness: 600, damping: 50, restDelta: 0.3 })
 
-  useEffect(() => {
-    const element = canvas.current
-    if (!element) return
-    let scene = createScene(element, readPalette())
-    if (!scene) {
-      setUnsupported(true)
-      return
-    }
-    let intro = still ? 1 : 0
+  // Before the first paint, so the page never shows the closed header and then jumps.
+  useLayoutEffect(() => {
+    const [whole, head] = [stage.current, header.current]
+    if (still || !whole || !head) return
+    const sheets = head.querySelectorAll<HTMLElement>('.sheet')
+    const text = whole.querySelector('#about > *')!
+    let intro = 1
+    let width = 0
+    let height = 0
+    /** How much of the header has scrolled under the navigation when it gets pinned: only what does not fit the window. */
+    let from = 0
+    /** How far the page scrolls while the header is pinned. */
+    let run = 1
+    /** Where the profile text ends. Only wide screens have room beside it. */
+    let beside = 0
 
     const draw = () => {
-      const at = still ? STILL : progress.get()
-      const clock = clockAt(at) - (1 - intro) * 0.3
-      const wide = wideScreen.matches
-      const { width, height } = element
-      // The run is about 9.5 units across and 13 deep; keep both in view. Seen flat
-      // from above it is longer, so the camera starts a little further out.
-      const zoom = Math.min((wide ? width / 2 : width) / 9.5, height / 13) * (0.84 + 0.16 * intro)
-      scene?.({
-        clock,
-        rise: intro,
-        yaw: yawAt(at) * intro,
-        pitch: TOP_DOWN + (pitchAt(at) - TOP_DOWN) * intro,
-        zoom,
-        offset: [wide ? 0.29 : 0, 0],
+      const pinned = (y: number) => clamp01((y - from) / run)
+      const apart = easeOut(Math.max(clamp01(pinned(scroll.get()) / 0.9), INTRO * intro))
+      const aside = easeOut(clamp01(pinned(ahead.get()) * 1.6))
+      // Closed, the sheets fill the header. Open, they get what the text leaves free.
+      const edge = (beside ? 32 : 14) * apart
+      const room = {
+        left: edge + aside * beside,
+        right: width - edge,
+        top: edge + aside * from,
+        bottom: height - edge - (beside ? 0 : pinned(window.scrollY) * run),
+      }
+      pose(width, height, apart, room).forEach((matrix, i) => {
+        sheets[i].style.transform = `matrix(${matrix.join()})`
       })
-      setPhase(phaseAt(clock))
+      // This close together, the page covers the words on the other sheets. See index.css.
+      head.toggleAttribute('data-covered', apart < 0.12)
+      // Open, the links are too small to aim at. The navigation and the footer have them too.
+      head.style.pointerEvents = apart > 0.35 ? 'none' : ''
+    }
+    const measure = () => {
+      width = head.offsetWidth
+      height = head.offsetHeight
+      head.style.setProperty('--height', `${height}px`)
+      from = whole.offsetTop - parseFloat(getComputedStyle(head).top)
+      beside = wideScreen.matches ? text.getBoundingClientRect().right + 8 : 0
+      run = (beside ? whole : head.parentElement!).offsetHeight - height
+      draw()
     }
     const schedule = () => frame.render(draw)
 
-    const resize = new ResizeObserver(() => {
-      const ratio = Math.min(window.devicePixelRatio, 2)
-      element.width = Math.round(element.clientWidth * ratio)
-      element.height = Math.round(element.clientHeight * ratio)
-      draw()
+    measure()
+    const resize = new ResizeObserver(measure)
+    resize.observe(whole)
+    resize.observe(head)
+    window.addEventListener('scroll', schedule, { passive: true })
+    const unsubscribe = [scroll.on('change', schedule), ahead.on('change', schedule)]
+    const close = animate(1, 0, {
+      delay: 0.35,
+      duration: 1.25,
+      ease: [0.65, 0, 0.1, 1],
+      onUpdate: (value) => {
+        intro = value
+        schedule()
+      },
     })
-    resize.observe(element)
-
-    // On load the track is a flat drawing for a beat, then stands up once.
-    const rise = still
-      ? undefined
-      : animate(0, 1, {
-          delay: 0.35,
-          duration: 1.6,
-          ease: [0.6, 0, 0.2, 1],
-          onUpdate: (value) => {
-            intro = value
-            schedule()
-          },
-        })
-    const unsubscribe = still ? undefined : progress.on('change', schedule)
-
-    const onLost = (event: Event) => event.preventDefault()
-    const onRestored = () => {
-      scene = createScene(element, readPalette())
-      draw()
-    }
-    element.addEventListener('webglcontextlost', onLost)
-    element.addEventListener('webglcontextrestored', onRestored)
-
     return () => {
       resize.disconnect()
-      rise?.stop()
-      unsubscribe?.()
+      window.removeEventListener('scroll', schedule)
+      unsubscribe.forEach((stop) => stop())
+      close.stop()
       cancelFrame(draw)
-      element.removeEventListener('webglcontextlost', onLost)
-      element.removeEventListener('webglcontextrestored', onRestored)
     }
-  }, [progress, still])
+  }, [scroll, ahead, still])
+
+  // Tabbing to a link in the open header closes it first, so that the link can be seen.
+  const showLink = (event: FocusEvent) => {
+    const open = window.scrollY > window.innerHeight / 10
+    if (open && event.target.matches(':focus-visible')) window.scrollTo({ top: 0 })
+  }
 
   return (
-    <div ref={stage} className="relative overflow-clip bg-pool">
-      <Hero />
-      <div hidden={unsupported} className="max-lg:mt-4 lg:pointer-events-none lg:absolute lg:inset-0">
-        <figure className="lg:sticky lg:top-14 lg:h-[calc(100svh-3.5rem)]">
-          <canvas
-            ref={canvas}
-            role="img"
-            aria-label={t.label}
-            className="block h-[118vw] max-h-[min(36rem,85svh)] w-full max-lg:mask-y-from-88% lg:h-full lg:max-h-none"
-          />
-          {/* Every caption shares one cell, so the label keeps its size as they swap.
-              On small screens it waits at the bottom edge until the track has scrolled in. */}
-          <figcaption className="mx-5 mt-4 grid max-w-[19rem] items-center rounded-sm bg-paper px-4 py-3 text-sm leading-snug text-balance max-lg:sticky max-lg:bottom-4 sm:mx-8 lg:absolute lg:right-8 lg:bottom-8 lg:m-0 lg:w-[16.5rem] xl:right-[max(2rem,calc(50vw-35.5rem))]">
-            {phases.map((name) => (
-              <span
-                key={name}
-                className={`[grid-area:1/1] ${name === (still ? 'stalled' : phase) ? '' : 'invisible'}`}
-              >
-                {t.phases[name]}
-              </span>
-            ))}
-          </figcaption>
-        </figure>
+    <div ref={stage} id="top" className="relative scroll-mt-14 overflow-clip">
+      {/* On small screens the header stays pinned while the text rises over its lower 42%. */}
+      <div className="max-lg:after:block max-lg:after:h-[42svh] lg:contents print:after:hidden">
+        <div
+          ref={header}
+          onFocus={showLink}
+          className="stack top-[min(3.5rem,100svh-var(--height,0px))] motion-safe:sticky print:static"
+        >
+          {still ? null : <Hero skin="code" />}
+          {still ? null : <Hero skin="outline" />}
+          <Hero skin="page" />
+        </div>
       </div>
-      <Featured />
+      <About />
     </div>
   )
 }

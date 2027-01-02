@@ -1,14 +1,11 @@
 @import "tailwindcss";
 
 /*
- * A wire sculpture standing in the sun. Pool is the ground it stands on, steel
- * is its paint (and every action and link), shade is the shadow it casts (and
- * every rule), signal marks the one rerouted request and nothing else.
- * Besley, a Clarendon, sets names and titles: its strokes end in round balls.
- *
- * `static` keeps every variable in the output; src/track reads them for WebGL.
+ * The header is three sheets of blue: pool is the finished page, shade is its
+ * drawing (and every rule), ink is its code (and all text). Steel is every action
+ * and link. Signal is the cursor and nothing else.
  */
-@theme static {
+@theme {
   --color-pool: #a9d2e2;
   --color-shade: #70aac5;
   --color-steel: #a5113c;
@@ -51,16 +48,149 @@
   }
 }
 
-/* The track seen from above: two rails down the left edge of a list. */
-@utility rail {
-  position: relative;
+/* ---- The header: one page drawn three ways. components/Stage.tsx moves the sheets. ---- */
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset-block: 0.75rem 0;
-    left: 7px;
-    width: 10px;
-    border-inline: 2px solid var(--color-steel);
+.hero-name {
+  /* "Hernandez P." is 7.3em wide, so this fills the column. Short windows cap it. */
+  --margins: 2.5rem;
+  font-size: min((100vw - var(--margins)) / 7.35, 9.6rem, max(4rem, (100svh - 26rem) / 1.9));
+
+  @variant sm {
+    --margins: 4rem;
+  }
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sheet {
+  grid-area: 1 / 1;
+  min-height: calc(100svh - 3.5rem - var(--step) * 2);
+  margin-bottom: calc(var(--step) * var(--above));
+  background: var(--sheet);
+  /* Lets letters sit between pixels. Snapped to whole ones, they jitter as the sheets move. */
+  text-rendering: geometricPrecision;
+  transform-origin: 50% calc(var(--height, 100%) / 2);
+
+  /* Closed, the lower sheets show as a thin edge below the page. */
+  --step: 0.5rem;
+  --sheet: var(--color-pool);
+  --above: 2;
+
+  /* Only the page decides how tall the header is. Don't clip the sheets: Chrome then blurs their tilted letters. */
+  &:not([data-skin="page"]) {
+    contain: size;
+  }
+  &[data-skin="outline"] {
+    --sheet: var(--color-shade);
+    --above: 1;
+  }
+  &[data-skin="code"] {
+    --sheet: var(--color-ink);
+    --above: 0;
+  }
+  &:only-child {
+    --step: 0px;
+  }
+}
+
+/*
+ * Nearly closed, the page covers the words on the sheets below it. Browsers would still
+ * redraw them for every frame, and that is when they are biggest, and slowest to draw.
+ */
+.stack[data-covered] .sheet:not([data-skin="page"]) > * {
+  visibility: hidden;
+}
+
+/* The drawing: big letters as outlines, everything small as an empty box. */
+[data-skin="outline"] {
+  h1 span {
+    color: var(--sheet);
+    -webkit-text-stroke: max(3px, 0.04em) var(--color-paper);
+    paint-order: stroke fill;
+  }
+  p,
+  a,
+  li > span {
+    width: fit-content;
+    color: transparent;
+    background: none;
+    border-color: transparent;
+    border-radius: 2px;
+    outline: 3px solid var(--color-paper);
+    text-decoration: none;
+  }
+  div > a {
+    border-radius: 99px;
+  }
+  svg {
+    visibility: hidden;
+  }
+}
+
+/* The code: the same words, in their own tags. */
+[data-skin="code"] {
+  color: var(--color-paper);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  h1 {
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  h1 span {
+    /* Mono is wider than Besley: smaller letters on the same line height. */
+    font-size: 0.66em;
+    line-height: calc(0.94 / 0.66);
+  }
+  a {
+    gap: 0;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    text-decoration: none;
+  }
+  li {
+    font-size: 0.8em;
+  }
+  svg {
+    display: none;
+  }
+  :is(p, a, span)::before,
+  :is(p, a, span)::after {
+    color: var(--color-pool);
+  }
+  p::before { content: "<p>"; }
+  p::after { content: "</p>"; }
+  a::before { content: "<a>"; }
+  a::after { content: "</a>"; }
+  li > span { gap: 0; }
+  li > span::before { content: "<li>"; }
+  li > span::after { content: "</li>"; }
+  h1 span:first-child::before { content: "<h1>"; }
+  h1 span:last-of-type::after { content: "</h1>"; }
+
+  i {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.95em;
+    margin-left: 0.14em;
+    vertical-align: -0.14em;
+    background: var(--color-signal);
+  }
+}
+
+@media print {
+  .sheet {
+    min-height: 0;
+    margin: 0;
+    transform: none !important;
+
+    &:not([data-skin="page"]) {
+      display: none;
+    }
   }
 }
